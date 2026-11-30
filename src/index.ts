@@ -214,3 +214,108 @@ function tampilkanSemuaBarang(): void {
 
     console.log(Jumlah barang dengan stok genap: ${jumlahStokGenap});
 }
+
+// ============================================================
+// 3. READ - DETAIL BARANG BERDASARKAN ID
+// ============================================================
+
+function lihatDetailBarang(): void {
+    tampilkanGaris();
+    console.log("                DETAIL BARANG");
+    tampilkanGaris();
+
+    const id = inputTeks("Masukkan ID barang yang dicari: ");
+    const barang = cariBarangById(id);
+
+    if (barang !== undefined) {
+        tampilkanDetailBarang(barang);
+    } else {
+        console.log("Barang dengan ID tersebut tidak ditemukan.");
+    }
+}
+
+// ============================================================
+// 4. UPDATE - MENGUBAH DATA BARANG
+// ============================================================
+
+function ubahBarang(): void {
+    tampilkanGaris();
+    console.log("                 UBAH DATA BARANG");
+    tampilkanGaris();
+
+    const id = inputTeks("Masukkan ID barang yang akan diubah: ");
+
+    const indeks = daftarBarang.findIndex(
+        (barang: Barang) => barang.id.toLowerCase() === id.toLowerCase()
+    );
+
+    if (indeks === -1) {
+        console.log("Barang tidak ditemukan. Data tidak dapat diubah.");
+        return;
+    }
+
+    const barang = daftarBarang[indeks];
+
+    if (!barang) {
+        console.log("Data barang tidak ditemukan.");
+        return;
+    }
+
+    console.log("\nData lama:");
+    tampilkanDetailBarang(barang);
+
+    console.log("Tekan ENTER jika data tidak ingin diubah.");
+
+    const namaBaru = readlineSync.question(
+        `Nama baru (${barang.nama}): `
+    ).trim();
+
+    const kategoriBaru = readlineSync.question(
+        `Kategori baru (${barang.kategori}): `
+    ).trim();
+
+    const hargaBaru = readlineSync.question(
+        `Harga baru (${barang.harga}): `
+    ).trim();
+
+    const stokBaru = readlineSync.question(
+        `Stok baru (${barang.stok}): `
+    ).trim();
+
+    if (namaBaru !== "") {
+        barang.nama = namaBaru;
+    }
+
+    if (kategoriBaru !== "") {
+        barang.kategori = kategoriBaru;
+    }
+
+    if (hargaBaru !== "") {
+        const angkaHarga = Number(hargaBaru);
+
+        if (
+            Number.isFinite(angkaHarga) &&
+            angkaHarga > 0
+        ) {
+            barang.harga = angkaHarga;
+        } else {
+            console.log("Harga tidak valid. Harga lama tetap digunakan.");
+        }
+    }
+
+    if (stokBaru !== "") {
+        const angkaStok = Number(stokBaru);
+
+        if (
+            Number.isInteger(angkaStok) &&
+            angkaStok >= 0
+        ) {
+            barang.stok = angkaStok;
+        } else {
+            console.log("Stok tidak valid. Stok lama tetap digunakan.");
+        }
+    }
+
+    console.log("\nData barang berhasil diperbarui!");
+    tampilkanDetailBarang(barang);
+}
