@@ -319,3 +319,92 @@ function ubahBarang(): void {
     console.log("\nData barang berhasil diperbarui!");
     tampilkanDetailBarang(barang);
 }
+
+// ============================================================
+// 5. DELETE - MENGHAPUS BARANG
+// ============================================================
+
+function hapusBarang(): void {
+    tampilkanGaris();
+    console.log("                 HAPUS BARANG");
+    tampilkanGaris();
+
+    const id = inputTeks("Masukkan ID barang yang akan dihapus: ");
+
+    const indeks = daftarBarang.findIndex(
+        (barang: Barang) => barang.id.toLowerCase() === id.toLowerCase()
+    );
+
+    if (indeks === -1) {
+        console.log("Barang tidak ditemukan. Tidak ada data yang dihapus.");
+        return;
+    }
+
+    const barang = daftarBarang[indeks];
+
+    if (!barang) {
+        console.log("Data barang tidak ditemukan.");
+        return;
+    }
+
+    tampilkanDetailBarang(barang);
+
+    const konfirmasi = readlineSync.question(
+        "Yakin ingin menghapus barang ini? (Y/N): "
+    ).trim().toUpperCase();
+
+    if (konfirmasi === "Y") {
+        const namaBarang = barang.nama;
+
+        // Menghapus data menggunakan splice
+        daftarBarang.splice(indeks, 1);
+
+        console.log(Barang ${namaBarang} berhasil dihapus.);
+    } else if (konfirmasi === "N") {
+        console.log("Penghapusan dibatalkan.");
+    } else {
+        console.log("Pilihan tidak valid. Penghapusan dibatalkan.");
+    }
+}
+
+// ============================================================
+// 6. SEARCH - PENCARIAN BARANG
+// ============================================================
+
+function cariBarang(): void {
+    tampilkanGaris();
+    console.log("                 CARI BARANG");
+    tampilkanGaris();
+
+    const kataKunci = inputTeks(
+        "Masukkan ID atau nama barang: "
+    ).toLowerCase();
+
+    const kategoriFilter = readlineSync.question(
+        "Filter kategori (kosongkan jika semua): "
+    ).trim().toLowerCase();
+
+    // Filter berdasarkan ID, nama, dan kategori
+    const hasil = daftarBarang.filter((barang: Barang) => {
+        const cocokKataKunci =
+            barang.id.toLowerCase().includes(kataKunci) ||
+            barang.nama.toLowerCase().includes(kataKunci);
+
+        const cocokKategori =
+            kategoriFilter === "" ||
+            barang.kategori.toLowerCase() === kategoriFilter;
+
+        return cocokKataKunci && cocokKategori;
+    });
+
+    if (hasil.length === 0) {
+        console.log("Barang yang sesuai tidak ditemukan.");
+    } else {
+        console.log(Ditemukan ${hasil.length} barang:);
+
+        // Perulangan for...of
+        for (const barang of hasil) {
+            tampilkanDetailBarang(barang);
+        }
+    }
+}
