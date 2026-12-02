@@ -408,3 +408,64 @@ function cariBarang(): void {
         }
     }
 }
+
+// ============================================================
+// 7. FILTER - MENYARING BARANG
+// ============================================================
+
+function filterBarang(): void {
+    tampilkanGaris();
+    console.log("                 FILTER BARANG");
+    tampilkanGaris();
+
+    console.log("1. Berdasarkan kategori");
+    console.log("2. Berdasarkan rentang harga");
+
+    const pilihan = readlineSync.question("Pilih filter: ").trim();
+
+    let hasil: Barang[] = [];
+
+    if (pilihan === "1") {
+        const kategori = inputTeks(
+            "Masukkan kategori: "
+        ).toLowerCase();
+
+        hasil = daftarBarang.filter(
+            (barang: Barang) =>
+                barang.kategori.toLowerCase() === kategori
+        );
+
+    } else if (pilihan === "2") {
+        const hargaMinimum = inputAngka(
+            "Harga minimum: Rp",
+            0,
+            true
+        );
+
+        const hargaMaksimum = inputAngka(
+            "Harga maksimum: Rp",
+            hargaMinimum,
+            true
+        );
+
+        hasil = daftarBarang.filter(
+            (barang: Barang) =>
+                barang.harga >= hargaMinimum &&
+                barang.harga <= hargaMaksimum
+        );
+
+    } else {
+        console.log("Pilihan filter tidak valid.");
+        return;
+    }
+
+    if (hasil.length === 0) {
+        console.log("Tidak ada barang yang sesuai dengan filter.");
+    } else {
+        console.log(Ditemukan ${hasil.length} barang:);
+
+        hasil.forEach((barang: Barang) => {
+            tampilkanDetailBarang(barang);
+        });
+    }
+}
