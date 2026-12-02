@@ -469,3 +469,50 @@ function filterBarang(): void {
         });
     }
 }
+
+// ============================================================
+// 8. LAPORAN RINGKAS INVENTARIS
+// ============================================================
+
+function tampilkanLaporan(): void {
+    tampilkanGaris();
+    console.log("              LAPORAN RINGKAS INVENTARIS");
+    tampilkanGaris();
+
+    let totalUnit = 0;
+    let totalNilai = 0;
+    let jumlahBarangHabis = 0;
+    let jumlahBarangTersedia = 0;
+
+    for (const barang of daftarBarang) {
+        totalUnit += barang.stok;
+        totalNilai += barang.harga * barang.stok;
+
+        if (barang.stok === 0) {
+            jumlahBarangHabis++;
+        } else {
+            jumlahBarangTersedia++;
+        }
+    }
+
+    let rataRataHarga = 0;
+
+    if (daftarBarang.length > 0) {
+        rataRataHarga = totalNilai / daftarBarang.length;
+    }
+
+    console.log(Jumlah jenis barang       : ${daftarBarang.length});
+    console.log(Total seluruh unit stok   : ${totalUnit});
+    console.log(Barang tersedia           : ${jumlahBarangTersedia});
+    console.log(Barang habis              : ${jumlahBarangHabis});
+
+    console.log(
+        Total nilai persediaan    : Rp${totalNilai.toLocaleString("id-ID")}
+    );
+
+    console.log(
+        Rata-rata nilai per jenis : Rp${rataRataHarga.toLocaleString("id-ID")}
+    );
+
+    tampilkanGaris();
+}
