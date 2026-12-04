@@ -516,3 +516,38 @@ function tampilkanLaporan(): void {
 
     tampilkanGaris();
 }
+
+// ============================================================
+// 9. BARANG MASUK
+// ============================================================
+
+function barangMasuk(): void {
+    tampilkanGaris();
+    console.log("                  BARANG MASUK");
+    tampilkanGaris();
+
+    const id = inputTeks("Masukkan ID barang: ");
+    const barang = cariBarangById(id);
+
+    if (barang === undefined) {
+        console.log("Barang tidak ditemukan.");
+        return;
+    }
+
+    tampilkanDetailBarang(barang);
+
+    const jumlahMasuk = inputAngka(
+        "Masukkan jumlah barang yang masuk: ",
+        1
+    );
+
+    // Menambahkan stok barang
+    barang.stok += jumlahMasuk;
+
+    console.log("\nBarang masuk berhasil dicatat!");
+    console.log(Jumlah barang masuk: ${jumlahMasuk});
+    console.log(Stok sekarang: ${barang.stok});
+    console.log("Status barang: Tersedia");
+
+    tampilkanGaris();
+}
