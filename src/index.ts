@@ -551,3 +551,55 @@ function barangMasuk(): void {
 
     tampilkanGaris();
 }
+
+// ============================================================
+// 10. BARANG KELUAR
+// ============================================================
+
+function barangKeluar(): void {
+    tampilkanGaris();
+    console.log("                  BARANG KELUAR");
+    tampilkanGaris();
+
+    const id = inputTeks("Masukkan ID barang: ");
+    const barang = cariBarangById(id);
+
+    if (barang === undefined) {
+        console.log("Barang tidak ditemukan.");
+        return;
+    }
+
+    tampilkanDetailBarang(barang);
+
+    if (barang.stok === 0) {
+        console.log("Stok barang habis. Barang tidak dapat dikeluarkan.");
+        return;
+    }
+
+    const jumlahKeluar = inputAngka(
+        "Masukkan jumlah barang keluar: ",
+        1
+    );
+
+    // Validasi agar stok tidak minus
+    if (jumlahKeluar > barang.stok) {
+        console.log("Stok tidak mencukupi!");
+        console.log(Stok tersedia hanya ${barang.stok}.);
+        return;
+    }
+
+    // Mengurangi stok barang
+    barang.stok -= jumlahKeluar;
+
+    console.log("\nBarang keluar berhasil dicatat!");
+    console.log(Jumlah barang keluar: ${jumlahKeluar});
+    console.log(Sisa stok sekarang: ${barang.stok});
+
+    if (barang.stok === 0) {
+        console.log("Perhatian: Stok barang sekarang HABIS.");
+    } else {
+        console.log("Status barang: Tersedia");
+    }
+
+    tampilkanGaris();
+}
