@@ -15,4 +15,4 @@
 4. Nama: Ananti Putri Syafa
    Nim: 263140707111066
    Akun: anantisyafa
-   Kontribusi:
+   Kontribusi: Mengimplementasikan fitur menu 1 (Menambahkan barang), menu 2 (Menampilkan Seluruh barang), menu 6 (Pencarian Barang), menu 7 (Menyaring baranf), menu 8 (Laporan rinfkas inventaris), menu utama,  dan Fungsi utama program
