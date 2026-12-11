@@ -7,7 +7,7 @@
 2. Nama: Shinta juliana
    Nim:263140707111053
    Akun: shintajuliana
-   Kontribusi :
+   Kontribusi : Membuat Flowchart
 3. Nama:Rafifah Nadia Purnawarman
    Nim:263140707111071
    Akun:rafifahnadiap
