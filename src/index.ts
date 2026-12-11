@@ -653,6 +653,7 @@ function urutkanBarang(): void {
             console.log("Pilihan pengurutan tidak valid.");
             return;
     }
+    
     console.log("\nHASIL PENGURUTAN BARANG");
     tampilkanGaris();
 
