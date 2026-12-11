@@ -603,3 +603,22 @@ function barangKeluar(): void {
 
     tampilkanGaris();
 }
+
+// ============================================================
+// 11. URUTKAN BARANG
+// ============================================================
+
+function urutkanBarang(): void {
+    tampilkanGaris();
+    console.log("                  URUTKAN BARANG");
+    tampilkanGaris();
+
+    console.log("1. Urutkan berdasarkan nama (A-Z)");
+    console.log("2. Urutkan berdasarkan harga (Termurah)");
+    console.log("3. Urutkan berdasarkan harga (Termahal)");
+    console.log("4. Urutkan berdasarkan stok (Terbanyak)");
+    console.log("5. Urutkan berdasarkan stok (Tersedikit)");
+
+    const pilihan = readlineSync.question(
+        "Pilih metode pengurutan: "
+    ).trim();
