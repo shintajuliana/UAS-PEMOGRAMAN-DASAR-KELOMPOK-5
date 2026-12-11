@@ -684,3 +684,123 @@ function urutkanBarang(): void {
     tampilkanGaris();
     console.log(Total barang ditampilkan: ${hasil.length});
 }
+
+// ============================================================
+// MENU UTAMA
+// ============================================================
+
+function tampilkanMenu(): void {
+    tampilkanGaris();
+    console.log("          SISTEM MANAJEMEN INVENTARIS TOKO");
+    tampilkanGaris();
+
+    console.log("1. Tambah Barang (Create)");
+    console.log("2. Lihat Semua Barang (Read)");
+    console.log("3. Detail Barang Berdasarkan ID");
+    console.log("4. Ubah Barang (Update)");
+    console.log("5. Hapus Barang (Delete)");
+    console.log("6. Cari Barang (Search)");
+    console.log("7. Filter Barang");
+    console.log("8. Laporan Ringkas Inventaris");
+    console.log("9. Barang Masuk");
+    console.log("10. Barang Keluar");
+    console.log("11. Urutkan Barang");
+    console.log("12. Keluar");
+
+    tampilkanGaris();
+}
+
+// ============================================================
+// FUNGSI UTAMA PROGRAM
+// ============================================================
+
+function main(): void {
+    let pilihan = "";
+
+    console.log("\nSELAMAT DATANG DI APLIKASI INVENTARIS TOKO");
+
+    console.log(
+        Data awal berhasil dimuat: ${hitungJumlahJenisBarang()} jenis barang.
+    );
+
+    // While mengulang menu sampai pengguna memilih keluar
+    while (pilihan !== "12") {
+        tampilkanMenu();
+
+        pilihan = readlineSync.question(
+            "Masukkan pilihan menu (1-12): "
+        ).trim();
+
+        // Switch menjalankan fitur berdasarkan pilihan
+        switch (pilihan) {
+            case "1":
+                tambahBarang();
+                break;
+
+            case "2":
+                tampilkanSemuaBarang();
+                break;
+
+            case "3":
+                lihatDetailBarang();
+                break;
+
+            case "4":
+                ubahBarang();
+                break;
+
+            case "5":
+                hapusBarang();
+                break;
+
+            case "6":
+                cariBarang();
+                break;
+
+            case "7":
+                filterBarang();
+                break;
+
+            case "8":
+                tampilkanLaporan();
+                break;
+
+            case "9":
+                barangMasuk();
+                break;
+
+            case "10":
+                barangKeluar();
+                break;
+
+            case "11":
+                urutkanBarang();
+                break;
+
+            case "12":
+                console.log(
+                    "Terima kasih telah menggunakan aplikasi inventaris toko."
+                );
+                break;
+
+            default:
+                console.log(
+                    "Pilihan tidak valid. Masukkan angka 1 sampai 12."
+                );
+                break;
+        }
+
+        // Operator perbandingan dan logika
+        if (pilihan !== "12" && pilihan !== "") {
+            readlineSync.question(
+                "\nTekan ENTER untuk kembali ke menu utama..."
+            );
+        }
+    }
+}
+
+// ============================================================
+// MENJALANKAN PROGRAM
+// ============================================================
+
+main();
