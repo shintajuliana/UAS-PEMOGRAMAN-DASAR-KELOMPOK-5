@@ -622,3 +622,34 @@ function urutkanBarang(): void {
     const pilihan = readlineSync.question(
         "Pilih metode pengurutan: "
     ).trim();
+
+    // Membuat salinan array agar urutan data asli tidak berubah
+    let hasil = [...daftarBarang];
+
+    switch (pilihan) {
+        case "1":
+            hasil.sort((a, b) =>
+                a.nama.localeCompare(b.nama)
+            );
+            break;
+
+        case "2":
+            hasil.sort((a, b) => a.harga - b.harga);
+            break;
+
+        case "3":
+            hasil.sort((a, b) => b.harga - a.harga);
+            break;
+
+        case "4":
+            hasil.sort((a, b) => b.stok - a.stok);
+            break;
+
+        case "5":
+            hasil.sort((a, b) => a.stok - b.stok);
+            break;
+
+        default:
+            console.log("Pilihan pengurutan tidak valid.");
+            return;
+    }
