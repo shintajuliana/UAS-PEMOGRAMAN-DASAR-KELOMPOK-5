@@ -3,7 +3,7 @@
 1. Nama: Marsya Agustin
    Nim: 263140707111072
    Akun: marsyaagustin
-   Kontribusi: 
+   Kontribusi: Membuat kode menu
 2. Nama: Shinta juliana
    Nim:263140707111053
    Akun: shintajuliana
