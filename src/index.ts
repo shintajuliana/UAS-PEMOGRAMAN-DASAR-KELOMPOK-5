@@ -653,3 +653,33 @@ function urutkanBarang(): void {
             console.log("Pilihan pengurutan tidak valid.");
             return;
     }
+    console.log("\nHASIL PENGURUTAN BARANG");
+    tampilkanGaris();
+
+    console.log(
+        "ID".padEnd(9) +
+        "NAMA BARANG".padEnd(22) +
+        "KATEGORI".padEnd(14) +
+        "HARGA".padEnd(14) +
+        "STOK".padEnd(8) +
+        "STATUS"
+    );
+
+    tampilkanGaris();
+
+    for (const barang of hasil) {
+        const status = barang.stok > 0 ? "Tersedia" : "Habis";
+
+        console.log(
+            barang.id.padEnd(9) +
+            barang.nama.substring(0, 20).padEnd(22) +
+            barang.kategori.substring(0, 12).padEnd(14) +
+            Rp${barang.harga.toLocaleString("id-ID")}.padEnd(14) +
+            String(barang.stok).padEnd(8) +
+            status
+        );
+    }
+
+    tampilkanGaris();
+    console.log(Total barang ditampilkan: ${hasil.length});
+}
