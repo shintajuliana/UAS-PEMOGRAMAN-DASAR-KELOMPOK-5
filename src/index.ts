@@ -80,7 +80,7 @@ function inputAngka(
         if (input === "" || !Number.isFinite(angka)) {
             console.log("Input harus berupa angka yang valid.");
         } else if (angka < minimal) {
-            console.log(Angka minimal adalah ${minimal}.);
+            console.log('Angka minimal adalah ${minimal}.');
         } else if (!bolehDesimal && !Number.isInteger(angka)) {
             console.log("Input harus berupa bilangan bulat.");
         } else {
@@ -189,7 +189,7 @@ function tampilkanSemuaBarang(): void {
             barang.id.padEnd(9) +
             barang.nama.substring(0, 20).padEnd(22) +
             barang.kategori.substring(0, 12).padEnd(14) +
-            Rp${barang.harga.toLocaleString("id-ID")}.padEnd(14) +
+            `Rp${barang.harga.toLocaleString("id-ID")}`.padEnd(14) +
             String(barang.stok).padEnd(8) +
             status
         );
@@ -197,10 +197,10 @@ function tampilkanSemuaBarang(): void {
 
     tampilkanGaris();
 
-    console.log(Jumlah jenis barang: ${hitungJumlahJenisBarang()});
+    console.log('Jumlah jenis barang: ${hitungJumlahJenisBarang()}');
 
     console.log(
-        Total nilai persediaan: Rp${hitungTotalNilaiStok().toLocaleString("id-ID")}
+        `Total nilai persediaan: Rp${hitungTotalNilaiStok().toLocaleString("id-ID")}`
     );
 
     // Menghitung jumlah barang dengan stok genap
@@ -212,7 +212,7 @@ function tampilkanSemuaBarang(): void {
         }
     });
 
-    console.log(Jumlah barang dengan stok genap: ${jumlahStokGenap});
+    console.log(`Jumlah barang dengan stok genap: ${jumlahStokGenap}`);
 }
 
 // ============================================================
@@ -359,7 +359,7 @@ function hapusBarang(): void {
         // Menghapus data menggunakan splice
         daftarBarang.splice(indeks, 1);
 
-        console.log(Barang ${namaBarang} berhasil dihapus.);
+        console.log(`Barang ${namaBarang} berhasil dihapus.`);
     } else if (konfirmasi === "N") {
         console.log("Penghapusan dibatalkan.");
     } else {
@@ -400,7 +400,7 @@ function cariBarang(): void {
     if (hasil.length === 0) {
         console.log("Barang yang sesuai tidak ditemukan.");
     } else {
-        console.log(Ditemukan ${hasil.length} barang:);
+        console.log(`Ditemukan ${hasil.length} barang:`);
 
         // Perulangan for...of
         for (const barang of hasil) {
@@ -462,7 +462,7 @@ function filterBarang(): void {
     if (hasil.length === 0) {
         console.log("Tidak ada barang yang sesuai dengan filter.");
     } else {
-        console.log(Ditemukan ${hasil.length} barang:);
+        console.log(`Ditemukan ${hasil.length} barang:`);
 
         hasil.forEach((barang: Barang) => {
             tampilkanDetailBarang(barang);
@@ -501,17 +501,17 @@ function tampilkanLaporan(): void {
         rataRataHarga = totalNilai / daftarBarang.length;
     }
 
-    console.log(Jumlah jenis barang       : ${daftarBarang.length});
-    console.log(Total seluruh unit stok   : ${totalUnit});
-    console.log(Barang tersedia           : ${jumlahBarangTersedia});
-    console.log(Barang habis              : ${jumlahBarangHabis});
+    console.log(`Jumlah jenis barang       : ${daftarBarang.length}`);
+    console.log(`Total seluruh unit stok   : ${totalUnit}`);
+    console.log(`Barang tersedia           : ${jumlahBarangTersedia}`);
+    console.log(`Barang habis              : ${jumlahBarangHabis}`);
 
     console.log(
-        Total nilai persediaan    : Rp${totalNilai.toLocaleString("id-ID")}
+        `Total nilai persediaan    : Rp${totalNilai.toLocaleString("id-ID")}`
     );
 
     console.log(
-        Rata-rata nilai per jenis : Rp${rataRataHarga.toLocaleString("id-ID")}
+        `Rata-rata nilai per jenis : Rp${rataRataHarga.toLocaleString("id-ID")}`
     );
 
     tampilkanGaris();
@@ -545,8 +545,8 @@ function barangMasuk(): void {
     barang.stok += jumlahMasuk;
 
     console.log("\nBarang masuk berhasil dicatat!");
-    console.log(Jumlah barang masuk: ${jumlahMasuk});
-    console.log(Stok sekarang: ${barang.stok});
+    console.log(`Jumlah barang masuk: ${jumlahMasuk}`);
+    console.log(`Stok sekarang: ${barang.stok}`);
     console.log("Status barang: Tersedia");
 
     tampilkanGaris();
@@ -584,7 +584,7 @@ function barangKeluar(): void {
     // Validasi agar stok tidak minus
     if (jumlahKeluar > barang.stok) {
         console.log("Stok tidak mencukupi!");
-        console.log(Stok tersedia hanya ${barang.stok}.);
+        console.log(`Stok tersedia hanya ${barang.stok}.`);
         return;
     }
 
@@ -592,8 +592,8 @@ function barangKeluar(): void {
     barang.stok -= jumlahKeluar;
 
     console.log("\nBarang keluar berhasil dicatat!");
-    console.log(Jumlah barang keluar: ${jumlahKeluar});
-    console.log(Sisa stok sekarang: ${barang.stok});
+    console.log(`Jumlah barang keluar: ${jumlahKeluar}`);
+    console.log(`isa stok sekarang: ${barang.stok}`);
 
     if (barang.stok === 0) {
         console.log("Perhatian: Stok barang sekarang HABIS.");
@@ -675,14 +675,14 @@ function urutkanBarang(): void {
             barang.id.padEnd(9) +
             barang.nama.substring(0, 20).padEnd(22) +
             barang.kategori.substring(0, 12).padEnd(14) +
-            Rp${barang.harga.toLocaleString("id-ID")}.padEnd(14) +
+            `Rp${barang.harga.toLocaleString("id-ID")}`.padEnd(14) +
             String(barang.stok).padEnd(8) +
             status
         );
     }
 
     tampilkanGaris();
-    console.log(Total barang ditampilkan: ${hasil.length});
+    console.log(`Total barang ditampilkan: ${hasil.length}`);
 }
 
 // ============================================================
@@ -720,8 +720,8 @@ function main(): void {
     console.log("\nSELAMAT DATANG DI APLIKASI INVENTARIS TOKO");
 
     console.log(
-        Data awal berhasil dimuat: ${hitungJumlahJenisBarang()} jenis barang.
-    );
+        `Data awal berhasil dimuat: ${hitungJumlahJenisBarang()} jenis barang.
+    `);
 
     // While mengulang menu sampai pengguna memilih keluar
     while (pilihan !== "12") {
