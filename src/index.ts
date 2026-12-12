@@ -197,7 +197,7 @@ function tampilkanSemuaBarang(): void {
 
     tampilkanGaris();
 
-    console.log('Jumlah jenis barang: ${hitungJumlahJenisBarang()}');
+    console.log(`Jumlah jenis barang: ${hitungJumlahJenisBarang()}`);
 
     console.log(
         `Total nilai persediaan: Rp${hitungTotalNilaiStok().toLocaleString("id-ID")}`
