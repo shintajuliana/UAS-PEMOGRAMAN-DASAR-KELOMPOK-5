@@ -40,12 +40,12 @@ function tampilkanDetailBarang(barang: Barang): void {
     tampilkanGaris();
     console.log("                 DETAIL BARANG");
     tampilkanGaris();
-    console.log(ID       : ${barang.id});
-    console.log(Nama     : ${barang.nama});
-    console.log(Kategori : ${barang.kategori});
-    console.log(Harga    : Rp${barang.harga.toLocaleString("id-ID")});
-    console.log(Stok     : ${barang.stok});
-    console.log(Status   : ${barang.stok > 0 ? "Tersedia" : "Habis"});
+    console.log(`ID       : ${barang.id}`);
+    console.log(`Nama     : ${barang.nama}`);
+    console.log(`Kategori : ${barang.kategori}`);
+    console.log(`Harga    : Rp${barang.harga.toLocaleString("id-ID")}`);
+    console.log(`Stok     : ${barang.stok}`);
+    console.log(`Status   : ${barang.stok > 0 ? "Tersedia" : "Habis"}`);
     tampilkanGaris();
 }
 
