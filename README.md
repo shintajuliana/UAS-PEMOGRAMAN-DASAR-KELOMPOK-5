@@ -11,8 +11,8 @@
 3. Nama:Rafifah Nadia Purnawarman
    Nim:263140707111071
    Akun:rafifahnadiap
-   Kontribusi:
+   Kontribusi: Mengimplementasikan fitur menu 1 (Menambahkan barang), menu 2 (Menampilkan Seluruh barang), menu 6 (Pencarian Barang), menu 7 (Menyaring baranf), menu 8 (Laporan rinfkas inventaris), menu utama,  dan Fungsi utama program
 4. Nama: Ananti Putri Syafa
    Nim: 263140707111066
    Akun: anantisyafa
-   Kontribusi: Mengimplementasikan fitur menu 1 (Menambahkan barang), menu 2 (Menampilkan Seluruh barang), menu 6 (Pencarian Barang), menu 7 (Menyaring baranf), menu 8 (Laporan rinfkas inventaris), menu utama,  dan Fungsi utama program
+   Kontribusi: 
