@@ -80,7 +80,6 @@ function inputAngka(
         if (input === "" || !Number.isFinite(angka)) {
             console.log("Input harus berupa angka yang valid.");
 
-        // GANTI: Memperbaiki penggunaan template literal
         } else if (angka < minimal) {
             console.log(Angka minimal adalah ${minimal}.);
 
@@ -489,7 +488,11 @@ function tampilkanLaporan(): void {
 
     for (const barang of daftarBarang) {
         totalUnit += barang.stok;
-        totalNilai += barang.harga * barang.stok;
+
+        let nilaiBarang = barang.harga;
+        nilaiBarang *= barang.stok;
+
+        totalNilai += nilaiBarang;
 
         if (barang.stok === 0) {
             jumlahBarangHabis++;
@@ -501,7 +504,8 @@ function tampilkanLaporan(): void {
     let rataRataHarga = 0;
 
     if (daftarBarang.length > 0) {
-        rataRataHarga = totalNilai / daftarBarang.length;
+        rataRataHarga = totalNilai;
+        rataRataHarga /= daftarBarang.length;
     }
 
     console.log(`Jumlah jenis barang       : ${daftarBarang.length}`);
